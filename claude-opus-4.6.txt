@@ -1,0 +1,673 @@
+# 🤖 Copilot CLI Session
+
+> **Session ID:** `106aac6e-362b-43d1-b85d-f7ce747604bc`
+> **Started:** 3/11/2026, 10:56:19 AM
+> **Duration:** 4m 24s
+> **Exported:** 3/11/2026, 11:00:43 AM
+
+<sub>⏱️ 3s</sub>
+
+### 👤 User
+
+/mnt/batch/tasks/fsmounts/genaitextdatawu2_code/data_processing_demo/quansen/prompts/agoenergy__ptx-boa-synthetic-20260310070628-0.md
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+
+
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `bash`
+
+**Read the task prompt file**
+
+$ cat "/mnt/batch/tasks/fsmounts/genaitextdatawu2_code/data_processing_demo/quansen/prompts/agoenergy__ptx-boa-synthetic-20260310070628-0.md"
+
+<details>
+<summary>4 lines</summary>
+
+```
+## Annuity / capital cost calculations produce unexpectedly low values
+
+When computing levelized costs for process chains, all CAPEX-related cost components are significantly underestimated — roughly 35% lower than expected. For example, a present value of 1000 at 8% over 20 years should yield an annual payment of approximately 101.85, but the tool returns about 65.87 instead.
+
+This affects all cost calculations that involve capital expenditure annualization, making the total production costs appear much cheaper than they actually are. The error only manifests when the interest rate is non-zero.
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `grep`
+
+**annuity|annuit**
+
+"annuity|annuit"
+
+<details>
+<summary>6 matches</summary>
+
+```
+./tests/test_api.py
+./tests/test_opt.py
+./ptxboa/api_optimize.py
+./test_synthetic_0.py
+./ptxboa/utils.py
+./ptxboa/api_calc.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `grep`
+
+**capex|CAPEX|capital.*cost**
+
+"capex|CAPEX|capital.*cost"
+
+<details>
+<summary>49 matches</summary>
+
+```
+./flh_opt/_types.py
+./flh_opt/api_opt.py
+./CHANGELOG.md
+./md/helptext_columns_lifetime.md
+./md/tab_blue_input_data/description_storage.md
+./md/tab_blue_input_data/description_direct_air_capture.md
+./app/user_data.py
+./app/plot_functions.py
+./app/tab_green_input_data.py
+./app/layout_elements.py
+./app/tab_green_optimization.py
+./app/ptxboa_functions.py
+./app/user_data_from_file.py
+./md/whatisthis_input_data.md
+./tests/test_api.py
+./tests/test_api_data.py
+./tests/test_opt.py
+./md/sidebar/helptext_sidebar_blue_conversion.md
+./tests/test_optimize_settings.json
+./tests/test_data/2030_high.csv
+./tests/test_data/2040_low.csv
+./tests/test_data/2040_high.csv
+./tests/test_data/2030_low.csv
+./tests/test_data/2030_medium.csv
+./tests/test_data/2040_medium.csv
+./README.md
+./ptxboa/api_data.py
+./ptxboa/api_optimize.py
+./ptxboa/api.py
+./ptxboa/data/2030_high.csv
+./ptxboa/data/2040_low.csv
+./ptxboa/data/2040_high.csv
+./ptxboa/static/dim_parameter.csv
+./ptxboa/data/2030_low.csv
+./ptxboa/static/__init__.py
+./ptxboa/data/2030_medium.csv
+./ptxboa/static/_update.py
+./ptxboa/data/2040_medium.csv
+./ptxboa/api_calc.py
+./tests/test_blue.py
+./tests/test_user_data/too_many_columns_user_data.csv
+./tests/test_user_data/non_existent_index_user_data.csv
+./tests/test_user_data/valid_user_data.csv
+./tests/test_user_data/non_numeric_string_user_data.csv
+./tests/test_user_data/non_numeric_empty_user_data.csv
+./tests/test_user_data/wrong_column_name_user_data.csv
+./tests/test_user_data/non_numeric_nan_user_data.csv
+./tests/test_user_data/param_below_range_user_data.csv
+./tests/test_user_data/param_above_range_user_data.csv
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `view`
+
+**/tmp/tmp.alRJCyss7G/repo/ptxboa/utils.py**
+
+/tmp/tmp.alRJCyss7G/repo/ptxboa/utils.py
+
+<details>
+<summary>104 lines</summary>
+
+```
+1. """Utilities."""
+2. 
+3. import json
+4. import os
+5. from types import NoneType
+6. from typing import Any, Union
+7. 
+8. 
+9. def annuity(rate: float, periods: int, value: float) -> float:
+10.     """Calculate annuity.
+11. 
+12.     Parameters
+13.     ----------
+14.     rate: float
+15.         interest rate per period
+16.     periods: int
+17.         number of periods
+18.     value: float
+19.         present value of an ordinary annuity
+20. 
+21.     Returns
+22.     -------
+23.     : float
+24.         value of each payment
+25. 
+26.     """
+27.     if rate == 0:
+28.         return value / periods
+29.     else:
+30.         return value * rate / (1 + (1 / (1 + rate) ** periods))
+31. 
+32. 
+33. class SingletonMeta(type):
+34.     """Make classes to Singleton."""
+35. 
+36.     _instances = {}
+37. 
+38.     def __call__(cls, *args):
+39.         """Create a new instance only if not exist.
+40. 
+41.         NOTE: no **kwargs allowed, because we need to create hashable key
+42.         """
+43.         key = (cls, args)
+44.         if key not in cls._instances:
+45.             cls._instances[key] = super().__call__(*args)
+46.         return cls._instances[key]
+47. 
+48. 
+49. def is_test() -> bool:
+50.     """Return True if pytest is running."""
+51.     return (
+52.         "PYTEST_CURRENT_TEST" in os.environ
+53.         or "STREAMLIT_GLOBAL_UNIT_TEST" in os.environ
+54.     )
+55. 
+56. 
+57. def serialize_for_hashing(
+58.     obj: Union[NoneType, int, float, str, bool, dict, list], float_sig_digits=6
+59. ) -> str:
+60.     """Serialize data for hashing.
+61. 
+62.     - custom function to ensure same results for differrent python versions
+63.         (json dumps changes sometimes?)
+64.     -
+65. 
+66.     Parameters
+67.     ----------
+68.     obj : Union[NoneType, int, float, str, dict, list]
+69.         data
+70.     float_sig_digits : int, optional
+71.         number of significat digits (in scientific notation)
+72. 
+73.     Returns
+74.     -------
+75.     str
+76.         string serialization
+77.     """
+78.     if isinstance(obj, list):
+79.         return "[" + ",".join(serialize_for_hashing(x) for x in obj) + "]"
+80.     elif isinstance(obj, dict):
+81.         # map keys to sorted
+82.         obj_ = {
+83.             serialize_for_hashing(k): serialize_for_hashing(v) for k, v in obj.items()
+84.         }
+85.         return "{" + ",".join(k + ":" + v for k, v in sorted(obj_.items())) + "}"
+86.     elif isinstance(obj, bool):
+87.         # NOTE: MUST come before test for
+88.         return "true" if obj is True else "false"
+89.     elif isinstance(obj, str):
+90.         # use json to take care of line breaks and other escaping
+91.         return json.dumps(obj, ensure_ascii=False)
+92.     elif isinstance(obj, int):
+93.         return str(obj)
+94.     elif isinstance(obj, float):
+95.         return f"%.{float_sig_digits}e" % obj
+96.     elif obj is None:
+97.         return "null"
+98.     else:
+99.         raise NotImplementedError(type(obj))
+100. 
+101. 
+102. def rescale_dict(d: dict[Any, float], factor: float) -> dict[Any, float]:
+103.     return {k: v * factor for k, v in d.items()}
+104.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 33s</sub>
+
+### ✅ `grep`
+
+**/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py**
+
+"annuity" (/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py)
+
+<details>
+<summary>35 matches</summary>
+
+```
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-6-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-7-import pandas as pd
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-8-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-9-from ptxboa.api_data import DataHandler
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-10-from ptxboa.static._types import CalculateDataType
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py:11:from ptxboa.utils import annuity, rescale_dict
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-12-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-13-logger = logging.getLogger()
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-14-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-15-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-16-@dataclass(slots=True)
+--
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-163-                    )
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-164-                else:
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-165-                    capacity = main_output_value / flh
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-166-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-167-                capex = capacity * capex_rel
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py:168:                capex_ann = annuity(wacc, lifetime, capex)
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-169-                opex = opex_f * capacity + opex_o * main_output_value
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-170-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-171-                results_cost.append(
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-172-                    (result_process_type, process_code, "CAPEX", capex_ann)
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-173-                )
+--
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-201-                    opex_f = sec_process_data["OPEX-F"]
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-202-                    opex_o = sec_process_data["OPEX-O"]
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-203-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-204-                    capacity = flow_value  # no FLH
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-205-                    capex = capacity * capex
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py:206:                    capex_ann = annuity(wacc, lifetime, capex)
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-207-                    opex = opex_f * capacity + opex_o * flow_value
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-208-
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-209-                    results_cost.append(
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-210-                        (sec_result_process_type, sec_process_code, "CAPEX", capex_ann)
+/tmp/tmp.alRJCyss7G/repo/ptxboa/api_calc.py-211-                    )
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### 💬 Copilot
+
+Found the bug. In `ptxboa/utils.py` line 30, the annuity formula uses `+` instead of `-` in the denominator:
+
+```python
+# Buggy:   value * rate / (1 + (1 / (1 + rate) ** periods))
+# Correct: value * rate / (1 - (1 / (1 + rate) ** periods))
+```
+
+Let me verify: PV=1000, r=0.08, n=20 → buggy gives `80/1.2146 ≈ 65.87`, correct gives `80/0.7855 ≈ 101.85`. This matches the issue exactly.
+
+---
+
+<sub>⏱️ 50s</sub>
+
+### ✅ `edit`
+
+**/tmp/tmp.alRJCyss7G/repo/ptxboa/utils.py**
+
+/tmp/tmp.alRJCyss7G/repo/ptxboa/utils.py
+
+```
+File /tmp/tmp.alRJCyss7G/repo/ptxboa/utils.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+Now let me verify the fix and run the tests:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Verify annuity fix**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && /opt/venv/bin/python -c "from ptxboa.utils import annuity; print(f'annuity(0.08, 20, 1000) = {annuity(0.08, 20, 1000):.2f}'); print(f'annuity(0, 20, 1000) = {annuity(0, 20, 1000):.2f}')"
+
+```
+bash: /opt/venv/bin/python: No such file or directory
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### ✅ `bash`
+
+**Install dependencies**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && uv venv /opt/venv --quiet && uv pip install --python /opt/venv/bin/python -r requirements.txt --quiet 2>&1 | tail -3 && uv pip install --python /opt/venv/bin/python pytest --quiet 2>&1 | tail -3
+
+```
+bash: uv: command not found
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `bash`
+
+**Find python**
+
+$ which python3 && python3 --version
+
+```
+/usr/bin/python3
+Python 3.12.3
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `bash`
+
+**Install uv and dependencies**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && pip install uv --quiet 2>&1 | tail -2 && uv venv /opt/venv --quiet && uv pip install --python /opt/venv/bin/python -r requirements.txt --quiet 2>&1 | tail -3 && uv pip install --python /opt/venv/bin/python pytest --quiet 2>&1 | tail -3
+
+```
+bash: uv: command not found
+<exited with exit code 127>
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Install uv**
+
+$ pip install uv 2>&1 | tail -5 && which uv
+
+```
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: uv in /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/feec1cff-5b9f-49e3-adff-61a16c2eb0a8/wd/.local/lib/python3.11/site-packages (0.10.9)
+<exited with exit code 1>
+```
+
+
+---
+
+<sub>⏱️ 1m 23s</sub>
+
+### ✅ `bash`
+
+**Install deps with uv**
+
+$ export PATH="$HOME/.local/bin:/mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/feec1cff-5b9f-49e3-adff-61a16c2eb0a8/wd/.local/bin:$PATH" && which uv && cd /tmp/tmp.alRJCyss7G/repo && uv venv /opt/venv --quiet 2>&1 && uv pip install --python /opt/venv/bin/python -r requirements.txt --quiet 2>&1 | tail -3 && uv pip install --python /opt/venv/bin/python pytest --quiet 2>&1 | tail -3
+
+```
+/mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/feec1cff-5b9f-49e3-adff-61a16c2eb0a8/wd/.local/bin/uv
+error: Failed to create virtual environment
+  Caused by: failed to create directory `/opt/venv`: Permission denied (os error 13)
+<exited with exit code 2>
+```
+
+
+---
+
+<sub>⏱️ 1m 36s</sub>
+
+### ✅ `bash`
+
+**Install deps with local venv**
+
+$ export PATH="$HOME/.local/bin:/mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/feec1cff-5b9f-49e3-adff-61a16c2eb0a8/wd/.local/bin:$PATH" && cd /tmp/tmp.alRJCyss7G/repo && uv venv .venv --quiet && uv pip install --python .venv/bin/python -r requirements.txt --quiet 2>&1 | tail -3 && uv pip install --python .venv/bin/python pytest --quiet 2>&1 | tail -3
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 41s</sub>
+
+### ✅ `bash`
+
+**Verify annuity fix**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && .venv/bin/python -c "from ptxboa.utils import annuity; print(f'annuity(0.08, 20, 1000) = {annuity(0.08, 20, 1000):.2f}'); print(f'annuity(0, 20, 1000) = {annuity(0, 20, 1000):.2f}')"
+
+```
+annuity(0.08, 20, 1000) = 101.85
+annuity(0, 20, 1000) = 50.00
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 46s</sub>
+
+### 💬 Copilot
+
+The fix is correct — `annuity(0.08, 20, 1000)` now returns **101.85** as expected. Let me run the tests:
+
+---
+
+<sub>⏱️ 3m 46s</sub>
+
+### ✅ `bash`
+
+**Run tests**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && .venv/bin/python -m pytest --tb=short -q 2>&1
+
+```
+................................................................................................................ [ 48%]
+....................................................................x....x....x....x........x..........
+<command with shellId: 9 is still running after 120 seconds. The command is still running. Check the output above - if it looks like the command is waiting for input, use write_bash to provide it. Otherwise, use read_bash to continue waiting for output, or stop_bash to stop it.>
+```
+
+
+---
+
+<sub>⏱️ 4m 6s</sub>
+
+### ✅ `read_bash`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "shellId": "9",
+  "delay": 120
+}
+```
+
+</details>
+
+<details>
+<summary>35 lines</summary>
+
+```
+................................................................................................................ [ 48%]
+....................................................................x....x....x....x........x................... [ 96%]
+.........                                                                                                        [100%]
+=================================================== warnings summary ===================================================
+.venv/lib/python3.12/site-packages/pypsa/linopf.py:1253
+  /tmp/tmp.alRJCyss7G/repo/.venv/lib/python3.12/site-packages/pypsa/linopf.py:1253: SyntaxWarning:
+  
+  invalid escape sequence '\ '
+
+tests/test_api.py: 1 warning
+tests/test_api_data.py: 1 warning
+tests/test_opt.py: 11 warnings
+tests/test_ptxboa_streamlit.py: 1 warning
+  /tmp/tmp.alRJCyss7G/repo/.venv/lib/python3.12/site-packages/linopy/expressions.py:698: DeprecationWarning:
+  
+  The `.fill_value` attribute is deprecated, use linopy.expressions.FILL_VALUE instead.
+
+tests/test_api.py: 2 warnings
+tests/test_api_data.py: 2 warnings
+tests/test_opt.py: 16 warnings
+tests/test_ptxboa_streamlit.py: 2 warnings
+  /tmp/tmp.alRJCyss7G/repo/.venv/lib/python3.12/site-packages/linopy/variables.py:680: DeprecationWarning:
+  
+  The `.fill_value` attribute is deprecated, use linopy.variables.FILL_VALUE instead.
+
+tests/test_opt.py::test_issue_564
+tests/test_opt.py::test_fix_green_iron
+tests/test_opt.py::test_output_of_final_product_is_8760mwh
+tests/test_opt.py::test_calc_aggregate_statistics
+tests/test_ptxboa_streamlit.py::test_tabs_smoke[Optimization]
+  /tmp/tmp.alRJCyss7G/repo/.venv/lib/python3.12/site-packages/pandas/core/generic.py:6310: DeprecationWarning:
+  
+  Overriding the CRS of a GeoDataFrame that already has CRS. This unsafe behavior will be deprecated in future versions. Use GeoDataFrame.set_crs method instead
+
+tests/test_opt.py::test_issue_564
+  /tmp/tmp.alRJCyss7G/repo/tests/test_opt.py:248: FutureWarning:
+  
+  The provided callable <built-in function sum> is currently using DataFrameGroupBy.sum. In a future version of pandas, the provided callable will be used directly. To keep current behavior pass the string "sum" instead.
+
+tests/test_ptxboa_streamlit.py: 10 warnings
+  /tmp/tmp.alRJCyss7G/repo/.venv/lib/python3.12/site-packages/openpyxl/packaging/core.py:99: DeprecationWarning:
+  
+  datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+228 passed, 5 xfailed, 53 warnings in 135.17s (0:02:15)
+<command with id: 9 exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 6s</sub>
+
+### ℹ️ Notification
+
+Shell "Run tests" completed
+
+---
+
+<sub>⏱️ 4m 11s</sub>
+
+### 💬 Copilot
+
+All **228 tests passed** (5 xfailed). Now let me commit the fix:
+
+---
+
+<sub>⏱️ 4m 11s</sub>
+
+### ✅ `bash`
+
+**Stage and review change**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && git add ptxboa/utils.py && git diff --cached
+
+<details>
+<summary>12 lines</summary>
+
+```diff
+diff --git a/ptxboa/utils.py b/ptxboa/utils.py
+index a514425..ca4984b 100644
+--- a/ptxboa/utils.py
++++ b/ptxboa/utils.py
+@@ -27,7 +27,7 @@ def annuity(rate: float, periods: int, value: float) -> float:
+     if rate == 0:
+         return value / periods
+     else:
+-        return value * rate / (1 + (1 / (1 + rate) ** periods))
++        return value * rate / (1 - (1 / (1 + rate) ** periods))
+ 
+ 
+ class SingletonMeta(type):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 4m 18s</sub>
+
+### ✅ `bash`
+
+**Commit the fix**
+
+$ cd /tmp/tmp.alRJCyss7G/repo && git commit -m "Fix annuity formula: use subtraction instead of addition in denominator
+
+The annuity formula denominator used '+' instead of '-', causing all
+CAPEX-related costs to be underestimated by ~35%. The correct formula is:
+  value * rate / (1 - (1 / (1 + rate) ** periods))
+
+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+
+```
+[claude-opus-4.6 a348813] Fix annuity formula: use subtraction instead of addition in denominator
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 4m 24s</sub>
+
+### 💬 Copilot
+
+**Fix:** Changed `+` to `-` in the annuity denominator in `ptxboa/utils.py:30`.
+
+The formula `value * rate / (1 + 1/(1+rate)^n)` was wrong — the `+` should be `-` per the standard annuity formula `PV × r / (1 − (1+r)^(−n))`. This single-character bug caused all CAPEX annualization to be ~35% too low. All 228 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
