@@ -27,7 +27,7 @@ def annuity(rate: float, periods: int, value: float) -> float:
     if rate == 0:
         return value / periods
     else:
-        return value * rate / (1 + (1 / (1 + rate) ** periods))
+        return value * rate / (1 - (1 / (1 + rate) ** periods))
 
 
 class SingletonMeta(type):
