@@ -1,0 +1,9 @@
+{
+  "filehash_md5": "9b9769ac81dd90f84b6ff8b759a05272",
+  "noTypicalPeriods": 8,
+  "hoursPerPeriod": 168,
+  "representationMethod": "distributionAndMinMaxRepresentation",
+  "distributionPeriodWise": false,
+  "clusterMethod": "hierarchical",
+  "index_included": true
+}
